@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Train Track Detection System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="config.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-train"></i>
+                <h1>Train Track Detection System</h1>
+            </div>
+            <div class="header-controls">
+                <div class="status-indicator">
+                    <span class="status-dot" id="connectionStatus"></span>
+                    <span id="connectionText">Connecting...</span>
+                </div>
+                <button id="settingsBtn" class="btn btn-secondary">
+                    <i class="fas fa-cog"></i> Settings
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Video Stream Section -->
+            <section class="video-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-video"></i> Live Video Stream</h2>
+                    <div class="video-controls">
+                        <button id="playPauseBtn" class="btn btn-primary">
+                            <i class="fas fa-play"></i> Start Stream
+                        </button>
+                        <button id="fullscreenBtn" class="btn btn-secondary">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="video-container">
+                    <img id="videoStream" src="" alt="Live Video Stream" class="video-stream">
+                    <div class="video-overlay" id="videoOverlay">
+                        <div class="loading-spinner">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>Connecting to camera...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sensor Data Section -->
+            <section class="sensors-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-microchip"></i> Sensor Readings</h2>
+                    <div class="refresh-indicator">
+                        <i class="fas fa-sync-alt" id="refreshIcon"></i>
+                        <span>Last updated: <span id="lastUpdate">--:--:--</span></span>
+                    </div>
+                </div>
+                <div class="sensors-grid">
+                    <!-- Track Condition Sensor -->
+                    <div class="sensor-card" id="trackCondition">
+                        <div class="sensor-header">
+                            <i class="fas fa-route"></i>
+                            <h3>Track Condition</h3>
+                        </div>
+                        <div class="sensor-value">
+                            <span class="value" id="trackValue">--</span>
+                            <span class="unit">%</span>
+                        </div>
+                        <div class="sensor-status" id="trackStatus">
+                            <span class="status-text">Unknown</span>
+                        </div>
+                    </div>
+
+                    <!-- Obstacle Detection -->
+                    <div class="sensor-card" id="obstacleDetection">
+                        <div class="sensor-header">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h3>Obstacle Detection</h3>
+                        </div>
+                        <div class="sensor-value">
+                            <span class="value" id="obstacleValue">--</span>
+                            <span class="unit">cm</span>
+                        </div>
+                        <div class="sensor-status" id="obstacleStatus">
+                            <span class="status-text">No Obstacle</span>
+                        </div>
+                    </div>
+
+                    <!-- Temperature Sensor -->
+                    <div class="sensor-card" id="temperature">
+                        <div class="sensor-header">
+                            <i class="fas fa-thermometer-half"></i>
+                            <h3>Temperature</h3>
+                        </div>
+                        <div class="sensor-value">
+                            <span class="value" id="tempValue">--</span>
+                            <span class="unit">°C</span>
+                        </div>
+                        <div class="sensor-status" id="tempStatus">
+                            <span class="status-text">Normal</span>
+                        </div>
+                    </div>
+
+                    <!-- Humidity Sensor -->
+                    <div class="sensor-card" id="humidity">
+                        <div class="sensor-header">
+                            <i class="fas fa-tint"></i>
+                            <h3>Humidity</h3>
+                        </div>
+                        <div class="sensor-value">
+                            <span class="value" id="humidityValue">--</span>
+                            <span class="unit">%</span>
+                        </div>
+                        <div class="sensor-status" id="humidityStatus">
+                            <span class="status-text">Normal</span>
+                        </div>
+                    </div>
+
+                    <!-- Vibration Sensor -->
+                    <div class="sensor-card" id="vibration">
+                        <div class="sensor-header">
+                            <i class="fas fa-wave-square"></i>
+                            <h3>Vibration</h3>
+                        </div>
+                        <div class="sensor-value">
+                            <span class="value" id="vibrationValue">--</span>
+                            <span class="unit">Hz</span>
+                        </div>
+                        <div class="sensor-status" id="vibrationStatus">
+                            <span class="status-text">Stable</span>
+                        </div>
+                    </div>
+
+                    <!-- Light Level -->
+                    <div class="sensor-card" id="lightLevel">
+                        <div class="sensor-header">
+                            <i class="fas fa-sun"></i>
+                            <h3>Light Level</h3>
+                        </div>
+                        <div class="sensor-value">
+                            <span class="value" id="lightValue">--</span>
+                            <span class="unit">lux</span>
+                        </div>
+                        <div class="sensor-status" id="lightStatus">
+                            <span class="status-text">Day</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Alerts Section -->
+            <section class="alerts-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-bell"></i> System Alerts</h2>
+                    <div class="alert-controls">
+                        <button id="clearAlertsBtn" class="btn btn-warning">
+                            <i class="fas fa-trash"></i> Clear All
+                        </button>
+                        <button id="muteAlertsBtn" class="btn btn-secondary">
+                            <i class="fas fa-volume-up"></i> Mute
+                        </button>
+                    </div>
+                </div>
+                <div class="alerts-container" id="alertsContainer">
+                    <div class="no-alerts" id="noAlerts">
+                        <i class="fas fa-check-circle"></i>
+                        <p>No active alerts</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 Train Track Detection System. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#settings"><i class="fas fa-cog"></i> Settings</a>
+                <a href="#logs"><i class="fas fa-file-alt"></i> Logs</a>
+                <a href="#help"><i class="fas fa-question-circle"></i> Help</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-cog"></i> System Settings</h2>
+                <span class="close" id="closeSettings">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <label for="esp32IP">ESP32-CAM IP Address:</label>
+                    <input type="text" id="esp32IP" value="192.168.29.113" placeholder="192.168.29.113">
+                    <small>Enter the IP address of your ESP32-CAM device</small>
+                </div>
+                <div class="setting-group">
+                    <label for="streamPort">Stream Port:</label>
+                    <input type="number" id="streamPort" value="81" placeholder="81">
+                    <small>Port for video streaming (usually 81)</small>
+                </div>
+                <div class="setting-group">
+                    <label for="updateInterval">Sensor Update Interval (ms):</label>
+                    <input type="number" id="updateInterval" value="2000" placeholder="2000">
+                    <small>How often to update sensor data (milliseconds)</small>
+                </div>
+                
+                <div class="setting-group">
+                    <label>ESP32 Device Management:</label>
+                    <div class="device-list" id="deviceList">
+                        <!-- Devices will be added here dynamically -->
+                    </div>
+                    <div class="add-device-form">
+                        <input type="text" id="newDeviceIP" placeholder="192.168.29.115" class="device-input">
+                        <input type="text" id="newDeviceName" placeholder="ESP32-CAM" class="device-input">
+                        <button id="addDeviceBtn" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add Device
+                        </button>
+                    </div>
+                    <small>Add multiple ESP32 devices (Camera, Sensors, etc.)</small>
+                    
+                    <div class="quick-ip-section">
+                        <label>Quick Add Common IPs:</label>
+                        <div class="quick-ip-grid">
+                            <button class="quick-ip-btn" onclick="trainSystem.quickAddDevice('192.168.29.113', 'ESP32-CAM')">192.168.29.113 (CAM)</button>
+                            <button class="quick-ip-btn" onclick="trainSystem.quickAddDevice('192.168.29.115', 'ESP32-Sensor')">192.168.29.115 (Sensor)</button>
+                            <button class="quick-ip-btn" onclick="trainSystem.quickAddDevice('192.168.1.100', 'ESP32-Device')">192.168.1.100</button>
+                            <button class="quick-ip-btn" onclick="trainSystem.quickAddDevice('192.168.0.100', 'ESP32-Device')">192.168.0.100</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="saveSettings" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Save Settings
+                </button>
+                <button id="testConnection" class="btn btn-secondary">
+                    <i class="fas fa-wifi"></i> Test Connection
+                </button>
+                <button id="discoverDevices" class="btn btn-secondary">
+                    <i class="fas fa-search"></i> Find ESP32
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Sound -->
+    <audio id="alertSound" preload="auto">
+        <source src="alert.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
